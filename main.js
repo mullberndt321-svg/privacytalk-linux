@@ -1,4 +1,4 @@
-// PrivacyTalk Desktop (Linux + Windows) – Electron-Hülle, die https://privacytalk.pages.dev lädt.
+// PrivacyTalk Desktop (Linux, Windows + macOS) – Electron-Hülle, die https://privacytalk.pages.dev lädt.
 // Ohne Internet zeigt sie app/offline.html.
 const { app, BrowserWindow, protocol, shell, session, dialog, desktopCapturer, Menu } = require('electron');
 const path = require('path');
@@ -131,7 +131,7 @@ if (!app.requestSingleInstanceLock()) {
   app.whenReady().then(() => {
     setupProtocol();
     setupSession();
-    Menu.setApplicationMenu(Menu.buildFromTemplate([{ role: 'editMenu' }, { role: 'viewMenu' }, { role: 'windowMenu' }]));
+    Menu.setApplicationMenu(Menu.buildFromTemplate([...(process.platform === 'darwin' ? [{ role: 'appMenu' }] : []), { role: 'editMenu' }, { role: 'viewMenu' }, { role: 'windowMenu' }]));
     createWindow();
     app.on('activate', () => { if (!win) createWindow(); });
   });

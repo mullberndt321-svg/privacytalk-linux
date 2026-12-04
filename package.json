@@ -10,7 +10,8 @@
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --linux AppImage --publish never",
-    "dist:win": "electron-builder --win nsis --publish never"
+    "dist:win": "electron-builder --win nsis --publish never",
+    "dist:mac": "electron-builder --mac dmg --universal --publish never"
   },
   "devDependencies": {
     "electron": "^38.0.0",
@@ -63,6 +64,23 @@
       "shortcutName": "PrivacyTalk",
       "runAfterFinish": true,
       "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.social-networking",
+      "icon": "build/icon.png",
+      "artifactName": "PrivacyTalk.${ext}",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "PrivacyTalk braucht das Mikrofon für Sprachnachrichten und Anrufe.",
+        "NSCameraUsageDescription": "PrivacyTalk braucht die Kamera für Videoanrufe."
+      }
     }
   }
 }
